@@ -134,34 +134,34 @@ export const createService = asyncHandler(async (req, res) => {
   }
 
   // Validate images
-  // if (!serviceImages || serviceImages.length === 0) {
-  //   throw new ApiError(400, "Add at least one image of your service");
-  // }
+  if (!serviceImages || serviceImages.length === 0) {
+    throw new ApiError(400, "Add at least one image of your service");
+  }
 
-  // // Process images
-  // const shapedImages = await Promise.all(
-  //   serviceImages.map((file) => imageShaper(file)),
-  // );
+  // Process images
+  const shapedImages = await Promise.all(
+    serviceImages.map((file) => imageShaper(file)),
+  );
 
-  // // Upload to Cloudinary
-  // const uploads = await bizSphereFileUploader(shapedImages, req.user._id);
+  // Upload to Cloudinary
+  const uploads = await bizSphereFileUploader(shapedImages, req.user._id);
 
-  // const service = await Service.create({
-  //   provider: req.user._id,
-  //   serviceName: serviceName,
-  //   serviceCategory,
-  //   sortDescription,
-  //   description,
-  //   price,
-  //   media: uploads.map(({ public_id, secure_url }) => ({
-  //     public_id,
-  //     secure_url,
-  //   })),
-  // });
+  const service = await Service.create({
+    provider: req.user._id,
+    serviceName: serviceName,
+    serviceCategory,
+    sortDescription,
+    description,
+    price,
+    media: uploads.map(({ public_id, secure_url }) => ({
+      public_id,
+      secure_url,
+    })),
+  });
 
   return res
-    .status(201)
-    .json(new ApiResponse(201, "Service created successfully"));
+    .status(200)
+    .json(new ApiResponse(200, "Service created successfully"));
 });
 
 export const myServices = asyncHandler(async (req, res) => {
