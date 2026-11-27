@@ -186,4 +186,10 @@ export const myServices = asyncHandler(async (req, res) => {
   return res.status(200).json(new ApiResponse(201, "success", services));
 });
 
-
+export const updateProviderDetails = asyncHandler(async (req, res) => {
+  const { type, name, userName, number, gender, location, bio } = req.body;
+  console.log(type, name, userName, number, gender, location, bio);
+  return res
+    .status(200)
+    .json({ type, name, userName, number, gender, location, bio });
+});

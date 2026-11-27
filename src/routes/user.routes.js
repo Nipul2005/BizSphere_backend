@@ -8,6 +8,7 @@ import {
   getCurrentUser,
   createService,
   myServices,
+  updateProviderDetails,
 } from "../controllers/user.controller.js";
 import bizShpereImagesHandler from "../multer/upload.multer.js";
 
@@ -26,6 +27,6 @@ userRouter
   );
 
 userRouter.route("/myServices").post(authMiddleware, myServices);
-
+userRouter.route("/updateme/:type").post(authMiddleware, updateProviderDetails);
 
 export default userRouter;
